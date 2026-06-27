@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Productivity Workspace</p>
+          <h1>Kanban Board</h1>
+          <p class="subtitle">Track your work with a simple drag-and-drop flow.</p>
+        </div>
+        <button id="addTaskBtn" class="primary-btn" type="button">+ Add Task</button>
+      </header>
+
+      <main class="board" id="board">
+        <section class="column" data-status="todo">
+          <div class="column-header">
+            <h2>Todo</h2>
+            <span class="count" id="count-todo">0</span>
+          </div>
+          <div class="task-list" id="todo-list"></div>
+        </section>
+
+        <section class="column" data-status="inprogress">
+          <div class="column-header">
+            <h2>In Progress</h2>
+            <span class="count" id="count-inprogress">0</span>
+          </div>
+          <div class="task-list" id="inprogress-list"></div>
+        </section>
+
+        <section class="column" data-status="done">
+          <div class="column-header">
+            <h2>Done</h2>
+            <span class="count" id="count-done">0</span>
+          </div>
+          <div class="task-list" id="done-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="taskModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add Task</h3>
+          <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close modal">×</button>
+        </div>
+
+        <form id="taskForm">
+          <input type="hidden" id="taskId" />
+
+          <label class="field">
+            <span>Title</span>
+            <input id="title" name="title" type="text" placeholder="Enter task title" required />
+          </label>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea id="description" name="description" rows="4" placeholder="Describe the task" required></textarea>
+          </label>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Priority</span>
+              <select id="priority" name="priority" required>
+                <option value="">Select priority</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Due Date</span>
+              <input id="dueDate" name="dueDate" type="date" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button id="cancelBtn" class="secondary-btn" type="button">Cancel</button>
+            <button class="primary-btn" type="submit">Save Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
